@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copy Trading Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f7f7f7;
+}
+
+.topbar{
+    height:50px;
+    background:#fff;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#d60000;
+}
+
+.stats{
+    display:flex;
+    gap:40px;
+    font-size:12px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat b{
+    display:block;
+    margin-top:4px;
+    font-size:16px;
+}
+
+.red{
+    color:red;
+}
+
+.deposit{
+    background:#111;
+    color:#fff;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.container{
+    display:flex;
+    height:calc(100vh - 50px);
+}
+
+.sidebar{
+    width:230px;
+    background:#f3f3f3;
+    border-right:1px solid #ddd;
+    padding-top:20px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    padding:15px 25px;
+    cursor:pointer;
+    color:#444;
+}
+
+.menu li:hover{
+    background:white;
+}
+
+.active{
+    background:white;
+    border-left:4px solid red;
+}
+
+.main{
+    flex:1;
+    padding:20px;
+}
+
+.tabs{
+    display:flex;
+    gap:30px;
+    margin-bottom:15px;
+}
+
+.tab{
+    font-weight:bold;
+    color:#666;
+}
+
+.tab.active-tab{
+    color:black;
+    border-bottom:2px solid black;
+    padding-bottom:10px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    color:#888;
+    font-size:12px;
+    padding:15px 10px;
+    border-bottom:1px solid #eee;
+}
+
+td{
+    padding:15px 10px;
+    border-bottom:1px solid #f3f3f3;
+    font-size:14px;
+}
+
+.symbol{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.gold-icon{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#dca500;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-weight:bold;
+}
+
+.buy{
+    color:#00b27a;
+    font-weight:bold;
+}
+
+.asset{
+    background:#f8f1cf;
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:15px;
+}
+
+.notset{
+    background:#f1f1f1;
+    border:none;
+    padding:6px 14px;
+    border-radius:5px;
+}
+
+.loss{
+    color:red;
+}
+
+.close-btn{
+    background:#ececec;
+    border:none;
+    padding:8px 16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+
+    <div class="logo">XM</div>
+
+    <div class="stats">
+        <div class="stat">Balance<b>100.00</b></div>
+        <div class="stat">Equity<b>98.74</b></div>
+        <div class="stat">Used Margin<b>29.27</b></div>
+        <div class="stat">Free Margin<b>69.47</b></div>
+        <div class="stat">P & L<b class="red">-1.26</b></div>
+    </div>
+
+    <button class="deposit">Deposit</button>
+
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+        <ul class="menu">
+            <li>Copy Trading</li>
+            <li class="active">Portfolio</li>
+            <li>Competitions</li>
+            <li>Social Feed</li>
+            <li>Settings</li>
+            <li>FAQs</li>
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <div class="tabs">
+            <div class="tab">Strategies (1)</div>
+            <div class="tab active-tab">Positions (1)</div>
+        </div>
+
+        <div class="card">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Action</th>
+                    <th>Asset Type</th>
+                    <th>Volume</th>
+                    <th>Open Time</th>
+                    <th>Open Price</th>
+                    <th>Live Price</th>
+                    <th>Take-Profit</th>
+                    <th>Stop-Loss</th>
+                    <th>Source</th>
+                    <th>Swaps</th>
+                    <th>Profit</th>
+                    <th></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+
+                    <td>
+                        <div class="symbol">
+                            <div class="gold-icon">G</div>
+                            GOLD
+                        </div>
+                    </td>
+
+                    <td class="buy">BUY</td>
+
+                    <td>
+                        <span class="asset">
+                            Precious Metals
+                        </span>
+                    </td>
+
+                    <td>0.045</td>
+                    <td>19-10-23 18:58</td>
+                    <td>1,951.14</td>
+                    <td style="color:#00a0a0;">1,950.86</td>
+
+                    <td>
+                        <button class="notset">Not Set</button>
+                    </td>
+
+                    <td>
+                        <button class="notset">Not Set</button>
+                    </td>
+
+                    <td>Aliwizzyfx</td>
+
+                    <td>0.00</td>
+
+                    <td class="loss">-1.26</td>
+
+                    <td>
+                        <button class="close-btn">Close</button>
+                    </td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+const tbody = document.querySelector("tbody");
+
+const symbols = [
+    "GOLD",
+    "GBPUSD",
+    "EURUSD",
+    "USDJPY",
+    "BTCUSD",
+    "XAUUSD"
+];
+
+const sources = [
+    "Aliwizzyfx",
+    "SignalKing",
+    "ProTrader",
+    "CopyMaster",
+    "FXHunter"
+];
+
+function createTrade() {
+
+    const row = document.createElement("tr");
+
+    const symbol = symbols[Math.floor(Math.random()*symbols.length)];
+    const source = sources[Math.floor(Math.random()*sources.length)];
+
+    const volume = (Math.random()*0.2 + 0.01).toFixed(3);
+
+    const price = (Math.random()*2000 + 1000).toFixed(2);
+
+    const livePrice = (
+        parseFloat(price) +
+        (Math.random()*10-5)
+    ).toFixed(2);
+
+    const profit = (
+        Math.random()*20 - 10
+    ).toFixed(2);
+
+    const action = Math.random() > 0.5 ? "BUY" : "SELL";
+
+    row.innerHTML = `
+        <td>
+            <div class="symbol">
+                <div class="gold-icon">${symbol[0]}</div>
+                ${symbol}
+            </div>
+        </td>
+
+        <td class="buy">${action}</td>
+
+        <td>
+            <span class="asset">
+                Forex
+            </span>
+        </td>
+
+        <td>${volume}</td>
+        <td>${new Date().toLocaleTimeString()}</td>
+        <td>${price}</td>
+        <td>${livePrice}</td>
+
+        <td><button class="notset">Not Set</button></td>
+        <td><button class="notset">Not Set</button></td>
+
+        <td>${source}</td>
+
+        <td>0.00</td>
+
+        <td class="${profit >= 0 ? '' : 'loss'}">
+            ${profit}
+        </td>
+
+        <td>
+            <button class="close-btn">Close</button>
+        </td>
+    `;
+
+    tbody.prepend(row);
+
+    const lifetime = Math.random() * 8000 + 2000;
+
+    setTimeout(() => {
+        row.remove();
+    }, lifetime);
+}
+
+setInterval(() => {
+
+    const amount = Math.floor(Math.random() * 4) + 1;
+
+    for(let i = 0; i < amount; i++) {
+
+        setTimeout(() => {
+            createTrade();
+        }, Math.random() * 2000);
+
+    }
+
+}, 15000);
+
+for(let i = 0; i < 5; i++){
+    createTrade();
+}
+</script>
+</body>
+</html>
